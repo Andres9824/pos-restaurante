@@ -1,0 +1,414 @@
+/* Estilos globales y utilitarios para Mi Restaurante (PizzaPOS Pro) */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --brand-dark: #1c1917; /* Stone 900 */
+    --brand-darker: #0c0a09; /* Stone 950 */
+    --brand-amber: #f59e0b; /* Amber 500 */
+    --brand-orange: #ea580c; /* Orange 600 */
+    --brand-fire: #dc2626; /* Red 600 */
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.font-brand {
+    font-family: 'Outfit', sans-serif;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #f5f5f4;
+}
+::-webkit-scrollbar-thumb {
+    background: #d6d3d1;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a29e;
+}
+
+/* Estilos de Ticket Térmico */
+.ticket-container {
+    width: 80mm;
+    max-width: 100%;
+    margin: 0 auto;
+    background: #fff;
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: #000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+}
+
+.ticket-divider {
+    border-top: 1px dashed #000;
+    margin: 8px 0;
+}
+
+.ticket-double-divider {
+    border-top: 2px dashed #000;
+    margin: 8px 0;
+}
+
+/* Reglas de Impresión Térmica */
+#thermalPrintContainer {
+    display: none;
+}
+
+@media print {
+    /* Ocultar toda la interfaz del sistema y modales */
+    body > *:not(#thermalPrintContainer) {
+        display: none !important;
+    }
+
+    html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 80mm !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    #thermalPrintContainer {
+        display: block !important;
+        position: static !important;
+        width: 80mm !important;
+        margin: 0 !important;
+        padding: 2mm 3mm !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-sizing: border-box !important;
+        visibility: visible !important;
+    }
+
+    #thermalPrintContainer * {
+        visibility: visible !important;
+        color: #000000 !important;
+        box-sizing: border-box !important;
+    }
+
+    @page {
+        size: 80mm auto;
+        margin: 0;
+    }
+}
+
+/* Animaciones suaves */
+.tab-content {
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+.tab-content.hidden {
+    display: none;
+}
+
+/* Efectos de tarjeta de pizza Mi Restaurante */
+.pizza-card {
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease;
+}
+.pizza-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px -6px rgba(234, 88, 12, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+/* Badges de cocina */
+.timer-pulse-red {
+    animation: pulseRed 1.8s infinite;
+}
+@keyframes pulseRed {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Visual Pizza Builder Diagram */
+.pizza-visual-disc {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 4px solid #d97706; /* Borde masa dorada */
+    background: #fef3c7;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);
+}
+
+.pizza-visual-left {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: #fee2e2;
+    border-right: 2px dashed #b45309;
+}
+
+.pizza-visual-right {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: #ffedd5;
+}
+
+/* ===== UI Enhancement Utilities ===== */
+
+/* Glass morphism effect for premium cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Hover lift effect for interactive cards */
+.hover-lift {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12), 0 4px 8px -4px rgba(0, 0, 0, 0.06);
+}
+
+/* Color glow effects per module */
+.glow-amber:hover {
+    box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.2), 0 4px 8px -4px rgba(245, 158, 11, 0.1);
+}
+.glow-emerald:hover {
+    box-shadow: 0 8px 24px -4px rgba(16, 185, 129, 0.2), 0 4px 8px -4px rgba(16, 185, 129, 0.1);
+}
+.glow-sky:hover {
+    box-shadow: 0 8px 24px -4px rgba(14, 165, 233, 0.2), 0 4px 8px -4px rgba(14, 165, 233, 0.1);
+}
+.glow-rose:hover {
+    box-shadow: 0 8px 24px -4px rgba(244, 63, 94, 0.2), 0 4px 8px -4px rgba(244, 63, 94, 0.1);
+}
+.glow-purple:hover {
+    box-shadow: 0 8px 24px -4px rgba(147, 51, 234, 0.2), 0 4px 8px -4px rgba(147, 51, 234, 0.1);
+}
+
+/* Consistent focus ring for all inputs */
+.focus-ring {
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.focus-ring:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+    outline: none;
+}
+
+/* Zebra striping for tables */
+.zebra-row:nth-child(even) {
+    background-color: rgba(245, 245, 244, 0.5);
+}
+.zebra-row:hover {
+    background-color: rgba(245, 245, 244, 0.9);
+}
+
+/* Shimmer loading skeleton */
+.shimmer {
+    background: linear-gradient(90deg, #f5f5f4 25%, #e7e5e4 50%, #f5f5f4 75%);
+    background-size: 200% 100%;
+    animation: shimmerAnim 1.5s infinite;
+}
+@keyframes shimmerAnim {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Shine sweep effect for CTA buttons */
+.shine-effect {
+    position: relative;
+    overflow: hidden;
+}
+.shine-effect::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    animation: shineSweep 3s infinite;
+}
+@keyframes shineSweep {
+    0% { left: -100%; }
+    30% { left: 150%; }
+    100% { left: 150%; }
+}
+
+/* Pulse ring animation for status dots */
+.pulse-ring {
+    position: relative;
+}
+.pulse-ring::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    opacity: 0;
+    animation: pulseRingAnim 2s ease-out infinite;
+}
+@keyframes pulseRingAnim {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Rotate animation for refresh icons */
+.animate-spin-once {
+    animation: spinOnce 0.6s ease-in-out;
+}
+@keyframes spinOnce {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Modal overlay standardized */
+.modal-overlay {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* Gradient dividers */
+.gradient-divider-amber {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+}
+.gradient-divider-stone {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d6d3d1, transparent);
+}
+
+/* KPI counter animation */
+.kpi-value {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Blink animation for clock separator */
+.blink-colon {
+    animation: blinkColon 1s step-end infinite;
+}
+@keyframes blinkColon {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Enhanced scrollbar for dark containers */
+.dark-scrollbar::-webkit-scrollbar-track {
+    background: #1c1917;
+}
+.dark-scrollbar::-webkit-scrollbar-thumb {
+    background: #44403c;
+    border-radius: 4px;
+}
+.dark-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #57534e;
+}
+
+/* Status dot indicators */
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+.status-dot-free {
+    background-color: #10b981;
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.4);
+}
+.status-dot-occupied {
+    background-color: #f59e0b;
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.4);
+    animation: pulseRed 1.8s infinite;
+}
+
+/* ===== Navegación principal (cabecera) ===== */
+.nav-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #d6d3d1;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.nav-tab:hover {
+    color: #fff;
+    background-color: #292524;
+}
+.nav-tab.is-active {
+    background-color: #f59e0b;
+    color: #0c0a09;
+    font-weight: 800;
+    box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.2);
+}
+.nav-tab.is-active svg {
+    color: #0c0a09 !important;
+}
+.nav-tab.hidden {
+    display: none;
+}
+.nav-label {
+    display: none;
+}
+@media (min-width: 1280px) {
+    .nav-tab { padding: 0.4rem 0.8rem; }
+    .nav-label { display: inline; }
+}
+
+/* ===== Accesibilidad: foco visible al navegar con teclado ===== */
+button:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible,
+select:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+/* Respetar la preferencia del sistema de reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Diálogos propios de confirmación */
+.dialog-panel {
+    animation: dialogIn 0.16s ease-out;
+}
+@keyframes dialogIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Feedback de PIN incorrecto en el login */
+.shake-x {
+    animation: shakeX 0.35s ease-in-out;
+}
+@keyframes shakeX {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
